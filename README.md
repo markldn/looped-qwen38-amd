@@ -74,5 +74,9 @@ scripts/vision_test.py     image request through llama-swap
 
 ## Credits
 
-Adapter and fork: alesha-pro. Engine base: Strata (Niko1221). The idea that this works on a single RX 9070 XT came from a public report
-and its bundle of notes; here it was reproduced independently on a different base quant.
+- **alesha-pro**: the looped adapter and the Strata fork with `--loop-adapter` (CUDA and HIP). Everything here builds on that work.
+- **Strata** (Niko1221): the engine the fork is based on.
+- **The Hacker News user who ported the adapter to an RX 9070 XT** (PolyStrata, gfx1201) and shared a bundle of notes, a source patch and
+  validation reports. Their report is what showed this was feasible on RDNA4: that the loop kernel compiles for gfx1201 with the existing
+  HIP shims, that `--loop-passes 2` loads and runs, and the context and vision checks. We did not copy their code or files. We reproduced
+  the result independently on a different base quant, and with the publisher's fork directly, which built without a patch.
