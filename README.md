@@ -54,21 +54,6 @@ Takeaways:
 
 Vision (CPU reader): a test image with a red circle, blue square and one line of text was described and read correctly by both modes.
 
-## Does looping make it smarter? Not established
-
-The eval harness is in `eval/` (HumanEval with real unit tests, GSM8K, MATH-500 level 4 to 5; non-thinking, greedy).
-We only finished the stock side before stopping, and **never ran looped**, so there is no accuracy comparison here:
-
-| Stock only | Score |
-|---|---|
-| HumanEval (164) | 155/164 = 94.5% |
-| GSM8K (first 200) | 191/200 = 95.5% |
-| MATH-500 hard (37 of 100 done) | 23/37 = 62% |
-
-About half of stock's misses were answers cut off by the token cap after rambling in non-thinking mode, which is where a more concise model could differ.
-The published gains for the adapter are on long thinking-mode benchmarks (LiveCodeBench, AIME), which this harness does not cover.
-Usage: `python3 eval/evalrun.py stock looped` (needs llama-swap on :8686 with the two profiles, datasets in `eval/data/`); `eval/mksubset.py` builds a stock-failures-plus-controls subset.
-
 ## Gotchas
 
 - llama-swap: a profile with `cmdStop` gets no default SIGTERM. The stop command must kill `${PID}`, or a model swap hangs silently.
@@ -85,7 +70,6 @@ scripts/oneshot.sh         one-shot generation and speed readout
 scripts/bench_http.py      HTTP tok/s over a few prompts
 scripts/tokenize_prompts.py  chat prompts to token ids for --tokens-file
 scripts/vision_test.py     image request through llama-swap
-eval/                      HumanEval / GSM8K / MATH-500 harness
 ```
 
 ## Credits
