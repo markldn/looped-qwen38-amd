@@ -1,0 +1,28 @@
+# Two llama-swap profiles for the Strata servers (paste under `models:`). Adjust paths and the python path.
+# IMPORTANT: a profile with `cmdStop` gets NO default SIGTERM from llama-swap. The stop command must kill ${PID}
+# itself, otherwise swapping away from this model hangs until the client times out and nothing is logged.
+# The audiocpp lines are specific to one machine (GPU 0 shared with TTS services); delete them if you have none.
+  qwen3.8-next-strata-gpu0-dflash2-stock:
+    name: Qwen 3.8 · Flash-Next · GPU 0 · 262k · stock
+    cmd: /bin/bash -lc 'cd $STRATA_DIR/terminal; exec python3 -m serve.server --engine strata --config $CONFIGS/stock.json --port ${PORT}'
+    cmdStop: /bin/bash -c 'kill ${PID}; for i in $(seq 1 90); do kill -0 ${PID} 2>/dev/null || break; sleep 1; done'
+    checkEndpoint: /health
+    filters:
+      setParamsByID:
+        ${MODEL_ID}:
+          chat_template_kwargs: {enable_thinking: false}
+        ${MODEL_ID}:reasoning-high:
+          chat_template_kwargs: {enable_thinking: true}
+    ttl: 1800
+  qwen3.8-next-strata-gpu0-dflash2-looped:
+    name: Qwen 3.8 · Flash-Next · GPU 0 · 262k · Looped T=2
+    cmd: /bin/bash -lc 'cd $STRATA_DIR/terminal; exec python3 -m serve.server --engine strata --config $CONFIGS/looped.json --port ${PORT}'
+    cmdStop: /bin/bash -c 'kill ${PID}; for i in $(seq 1 90); do kill -0 ${PID} 2>/dev/null || break; sleep 1; done'
+    checkEndpoint: /health
+    filters:
+      setParamsByID:
+        ${MODEL_ID}:
+          chat_template_kwargs: {enable_thinking: false}
+        ${MODEL_ID}:reasoning-high:
+          chat_template_kwargs: {enable_thinking: true}
+    ttl: 1800
